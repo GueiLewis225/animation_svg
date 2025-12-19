@@ -1,0 +1,78 @@
+ body{ 
+    margin: 0;
+ }
+
+.banner{
+    height: 100vh;
+    display: flex;
+    border: solid;
+    position: relative;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+
+}
+
+
+.banner ::before{
+    content: "";
+ 
+    position: absolute;
+    inset: 0;
+    background-image: url('./img//valentin-petrov-m-mal-01.jpg');
+    background-size: cover;
+background-repeat: no-repeat;
+background-position: center;
+z-index: -1;
+pointer-events: none;
+animation: bgZoomIn  4s ease-in-out 1 forwards;
+   
+}
+
+.banner::after{
+content: "";
+position: absolute;
+inset: 0;
+background-image: url('./img/after.png');
+background-size: cover;
+background-position: top;
+z-index: -1;
+pointer-events: none;
+animation: bgZoomOut 4s ease-in-out 1 forwards;
+}
+
+svg path{ 
+     fill: transparent;
+    stroke: white;
+    stroke-width: 0.2;
+    stroke-dasharray: 50;
+     stroke-dashoffset: 50;
+    animation: textAnimation 3s ease-in-out 1 forwards;
+   
+}
+
+@keyframes textAnimation{  
+    0%{ 
+        stroke-dashoffset:50 ;
+    }
+    80%{   
+        fill: transparent;
+    }
+    100%{ 
+
+        fill: white;
+        stroke-dashoffset: 0;
+
+    }
+}
+
+
+@keyframes bgZoomIn{ 
+    from{ transform: scale(1.2);}
+    to{ transform: scale(1);}
+}
+
+@keyframes bgZoomOut{  
+    from{ transform: scale(1);}
+    to{ transform: scale(2);}
+}
